@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Mi perfil | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">TU CUENTA</span>
+        <h1>Mi perfil</h1>
+        <p>Personaliza tu información y actualiza tu fotografía.</p>
+    </div>
+
+    <div class="perfil-contenedor">
+        <div class="foto-perfil-grande">
+            {% if user.foto %}
+                <img id="vistaFoto" src="{{ url_for('static', filename='uploads/perfiles/' ~ user.foto) }}" alt="Foto de perfil">
+            {% else %}
+                <img id="vistaFoto" src="" alt="Vista previa de tu foto" hidden>
+                <span id="fotoInicial">👤</span>
+            {% endif %}
+            <label for="foto" class="boton-foto" title="Cambiar fotografía">✎</label>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="formulario perfil-formulario">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre" value="{{ user.nombre }}" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" value="{{ user.correo }}" disabled>
+
+            <label>Fotografía de perfil</label>
+            <input type="file" name="foto" id="foto" accept=".jpg,.jpeg,.png,.webp,image/*">
+            <small>Formatos permitidos: JPG, PNG y WEBP. Máximo 5 MB.</small>
+
+            <button type="submit" class="boton boton-principal">Guardar cambios</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recorte.js') }}"></script>
+{% endblock %}

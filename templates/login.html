@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion acceso">
+    <div class="formulario-contenedor">
+        <span class="etiqueta">QUÉ BUENO TENERTE AQUÍ</span>
+        <h1>Inicia sesión</h1>
+        <p>Entra a tu cuenta y continúa con tus actividades.</p>
+
+        <form method="POST" class="formulario">
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="Tu contraseña" required>
+
+            <button type="submit" class="boton boton-principal ancho">Entrar a mi cuenta</button>
+        </form>
+
+        <p class="texto-centro">¿Todavía no tienes cuenta?
+            <a href="{{ url_for('auth.registro') }}">Regístrate aquí</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

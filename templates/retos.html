@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Retos y pasos | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">CADA PASO CUENTA</span>
+        <h1>Retos y movimiento 🔥</h1>
+        <p>Registra tus pasos y participa en actividades a tu propio ritmo.</p>
+    </div>
+
+    <div class="panel-hidratacion">
+        <div class="agua-total">
+            <span>👟</span>
+            <strong>{{ pasos }}</strong>
+            <small>Pasos registrados hoy</small>
+        </div>
+
+        <form method="POST" action="{{ url_for('steps.index') }}" class="formulario">
+            <label>Actualizar mis pasos</label>
+            <input type="number" name="cantidad" min="0" max="100000" placeholder="Cantidad de pasos" required>
+            <button type="submit" class="boton boton-principal">Guardar pasos</button>
+        </form>
+    </div>
+
+    <div class="rejilla tarjetas-funciones">
+        <article class="tarjeta"><span>🌟</span><h3>Reto de constancia</h3><p>Elige una actividad que disfrutes y registra cuándo la realizas.</p></article>
+        <article class="tarjeta"><span>🤝</span><h3>Reto en equipo</h3><p>Invita a tus compañeros a participar en una actividad deportiva.</p></article>
+        <article class="tarjeta"><span>🏃</span><h3>Reto de movimiento</h3><p>Busca momentos del día para caminar, jugar o moverte.</p></article>
+    </div>
+
+    <div class="nota-informativa">
+        Los pasos se registran manualmente. La aplicación no los mide automáticamente desde el teléfono.
+    </div>
+</section>
+{% endblock %}

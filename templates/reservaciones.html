@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block titulo %}Reservaciones | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">DEPORTIVO TEPA L CATES</span>
+        <h1>Reservación de espacios 🏟️</h1>
+        <p>Envía una solicitud para utilizar un área deportiva.</p>
+    </div>
+
+    <div class="dos-columnas">
+        <div class="tarjeta">
+            <h2>Solicitar espacio</h2>
+
+            <form method="POST" class="formulario">
+                <label>Nombre de quien solicita</label>
+                <input type="text" name="nombre" required>
+
+                <label>Área deportiva</label>
+                <select name="area" required>
+                    <option value="">Selecciona un área</option>
+                    <option>Cancha de fútbol</option>
+                    <option>Cancha de básquetbol</option>
+                    <option>Cancha de voleibol</option>
+                    <option>Pista o área de atletismo</option>
+                    <option>Área de usos múltiples</option>
+                </select>
+
+                <label>Deporte o actividad</label>
+                <select name="deporte" required>
+                    <option value="">Selecciona una actividad</option>
+                    <option>Fútbol</option>
+                    <option>Básquetbol</option>
+                    <option>Voleibol</option>
+                    <option>Atletismo</option>
+                    <option>Otra actividad</option>
+                </select>
+
+                <label>Fecha solicitada</label>
+                <input type="date" name="fecha" required>
+
+                <label>Hora solicitada</label>
+                <input type="time" name="hora" required>
+
+                <button class="boton boton-principal" type="submit">Enviar solicitud</button>
+            </form>
+        </div>
+
+        <div>
+            <h2 class="subtitulo">Mis solicitudes</h2>
+
+            {% if reservaciones %}
+                <div class="lista-registros">
+                    {% for item in reservaciones %}
+                    <article class="registro">
+                        <div>
+                            <strong>{{ item.area }}</strong>
+                            <small>{{ item.deporte }}</small>
+                            <small>{{ item.fecha }} · {{ item.hora }}</small>
+                        </div>
+                        <span class="estado-pendiente">{{ item.estado }}</span>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="vacio">Todavía no tienes solicitudes.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="nota-informativa">
+        Enviar una solicitud no confirma la disponibilidad. La reservación deberá ser revisada por la administración.
+    </div>
+</section>
+{% endblock %}

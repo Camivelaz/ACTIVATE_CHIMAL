@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Deportes | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ENCUENTRA TU ACTIVIDAD</span>
+        <h1>Explora los deportes</h1>
+        <p>Conoce distintas formas de mantenerte en movimiento.</p>
+    </div>
+
+    <div class="rejilla tarjetas-funciones">
+        {% for deporte in deportes %}
+        <article class="tarjeta deporte-card">
+            <span class="icono-tarjeta">{{ deporte.icono }}</span>
+            <h2>{{ deporte.nombre }}</h2>
+            <p>{{ deporte.descripcion }}</p>
+            <a href="{{ url_for('sports.rutinas') }}" class="enlace-flecha">Ver actividades →</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

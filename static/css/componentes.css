@@ -1,0 +1,700 @@
+/* Componentes adicionales */
+
+.scanner-panel {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #153b61, #0a2039);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+}
+
+.scanner-icono {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: rgba(56, 189, 248, .13);
+    color: var(--celeste);
+    font-size: 40px;
+}
+
+.scanner-panel h2 {
+    margin-bottom: 7px;
+}
+
+.scanner-panel > p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.scanner-panel .formulario {
+    max-width: 450px;
+    margin: 20px auto 0;
+    text-align: left;
+}
+
+.lector-codigo {
+    width: 100%;
+    min-height: 230px;
+    overflow: hidden;
+    border: 1px solid var(--azul-claro);
+    border-radius: 15px;
+    background: #061426;
+}
+
+.lector-codigo video {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+}
+
+.producto-resultado {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    margin: 30px 0;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #143557, #0a2039);
+    box-shadow: var(--sombra);
+}
+
+.producto-imagen {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .06);
+    font-size: 65px;
+    overflow: hidden;
+}
+
+.producto-imagen img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+}
+
+.producto-informacion h2 {
+    margin: 7px 0;
+}
+
+.producto-informacion h3 {
+    margin-top: 20px;
+}
+
+.producto-informacion > p,
+.texto-ayuda {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.producto-informacion .indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lista-pasos {
+    display: grid;
+    gap: 15px;
+    max-width: 850px;
+}
+
+.paso-tutorial {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.paso-tutorial > span {
+    min-width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    font-weight: 900;
+}
+
+.paso-tutorial p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.noticia {
+    align-items: flex-start;
+}
+
+.noticia > span {
+    font-size: 25px;
+}
+
+.recordatorio-item {
+    align-items: flex-start;
+}
+
+.deporte-card {
+    min-height: 210px;
+}
+
+.deporte-card .icono-tarjeta {
+    display: block;
+    margin-bottom: 10px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta,
+.indicador,
+.registro,
+.producto-resultado {
+    animation: aparecer .45s ease both;
+}
+
+
+/* =====================================
+   INICIO ACTÍVATE + CHIMAL
+===================================== */
+
+.inicio-snoopy {
+    width: 100%;
+    min-height: 80vh;
+    padding: 30px;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.snoopy-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 590px;
+    padding: 55px;
+    overflow: hidden;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 75% 45%, #1267a9 0%, transparent 35%),
+        linear-gradient(135deg, #061b3b, #073b70 60%, #087db5);
+    box-shadow: 0 25px 60px rgba(0, 31, 76, 0.3);
+}
+
+/* FONDO DECORATIVO */
+
+.hero-fondo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.burbuja {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.035);
+}
+
+.burbuja-1 {
+    width: 230px;
+    height: 230px;
+    top: -100px;
+    right: 10%;
+}
+
+.burbuja-2 {
+    width: 150px;
+    height: 150px;
+    bottom: -70px;
+    left: 35%;
+}
+
+.burbuja-3 {
+    width: 80px;
+    height: 80px;
+    top: 15%;
+    left: 45%;
+}
+
+.estrella {
+    position: absolute;
+    color: #a9eaff;
+    animation: brilloEstrella 2.5s infinite ease-in-out;
+}
+
+.estrella-1 {
+    top: 15%;
+    right: 15%;
+    font-size: 30px;
+}
+
+.estrella-2 {
+    top: 65%;
+    left: 48%;
+    font-size: 23px;
+    animation-delay: .7s;
+}
+
+.estrella-3 {
+    bottom: 15%;
+    right: 45%;
+    font-size: 17px;
+    animation-delay: 1.2s;
+}
+
+@keyframes brilloEstrella {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(25deg);
+    }
+}
+
+/* TEXTO PRINCIPAL */
+
+.hero-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    padding: 9px 15px;
+    margin-bottom: 23px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    background: rgba(255,255,255,.1);
+    color: #b9edff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-texto h1 {
+    margin: 0 0 20px;
+    color: white;
+    font-size: clamp(35px, 4.5vw, 58px);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+.hero-texto h1 span {
+    display: block;
+    color: #76d9ff;
+    text-shadow: 0 4px 20px rgba(0, 183, 255, .3);
+}
+
+.hero-texto p {
+    max-width: 460px;
+    color: #d6edff;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* BOTONES */
+
+.hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.btn-activar,
+.btn-deportes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.btn-activar {
+    color: #06305b;
+    background: linear-gradient(135deg, #ffffff, #8be2ff);
+    box-shadow: 0 8px 25px rgba(0, 183, 255, .2);
+}
+
+.btn-activar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(0, 183, 255, .4);
+}
+
+.btn-activar span {
+    font-size: 21px;
+}
+
+.btn-deportes {
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.08);
+}
+
+.btn-deportes:hover {
+    background: rgba(255,255,255,.18);
+    transform: translateY(-4px);
+}
+
+/* DATOS INFERIORES */
+
+.hero-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 45px;
+}
+
+.hero-datos div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-datos strong {
+    color: #8ee4ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero-datos small {
+    color: #d2eaff;
+    font-size: 11px;
+}
+
+/* ESCENARIO DE SNOOPY */
+
+.snoopy-escenario {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 440px;
+    perspective: 1000px;
+}
+
+.circulo-luz {
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(91, 216, 255, .34),
+        rgba(25, 130, 220, .12) 55%,
+        transparent 72%
+    );
+    filter: blur(5px);
+    animation: pulsoLuz 4s infinite ease-in-out;
+}
+
+.circulo-trasero {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(166, 231, 255, .3);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(0, 190, 255, .2);
+    animation: girarCirculo 18s linear infinite;
+}
+
+.snoopy-marco {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 430px);
+    height: 430px;
+    border-radius: 50%;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.13),
+        rgba(255,255,255,.025)
+    );
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow:
+        inset 0 0 35px rgba(255,255,255,.08),
+        0 25px 60px rgba(0,0,0,.2);
+    backdrop-filter: blur(8px);
+}
+
+#snoopy-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.snoopy-sombra {
+    position: absolute;
+    bottom: 15px;
+    width: 210px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(0, 15, 45, .4);
+    filter: blur(13px);
+    animation: sombraMovimiento 3s infinite ease-in-out;
+}
+
+/* MENSAJE Y DECORACIONES */
+
+.burbuja-mensaje {
+    position: absolute;
+    z-index: 4;
+    top: 12%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 15px 20px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 18px;
+    background: rgba(255,255,255,.94);
+    color: #07508a;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    transform: rotate(4deg);
+    animation: mensajeFlotante 3s infinite ease-in-out;
+}
+
+.burbuja-mensaje span {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.burbuja-mensaje small {
+    color: #3982ad;
+    font-size: 11px;
+}
+
+.decoracion-deporte {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 15px;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(8px);
+    font-size: 23px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.decoracion-1 {
+    left: 4%;
+    top: 25%;
+    animation: deporteFlotante 4s infinite ease-in-out;
+}
+
+.decoracion-2 {
+    right: 5%;
+    bottom: 17%;
+    animation: deporteFlotante 3.5s infinite ease-in-out reverse;
+}
+
+.decoracion-3 {
+    left: 12%;
+    bottom: 20%;
+    color: #b6efff;
+    animation: brilloEstrella 2s infinite;
+}
+
+/* ANIMACIONES */
+
+@keyframes pulsoLuz {
+    0%, 100% {
+        transform: scale(.95);
+        opacity: .7;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes girarCirculo {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sombraMovimiento {
+    0%, 100% {
+        transform: scaleX(1);
+        opacity: .5;
+    }
+
+    50% {
+        transform: scaleX(.75);
+        opacity: .25;
+    }
+}
+
+@keyframes mensajeFlotante {
+    0%, 100% {
+        transform: translateY(0) rotate(4deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+@keyframes deporteFlotante {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+/* FRASE INFERIOR */
+
+.inicio-frase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 15px;
+    color: #12619b;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.inicio-frase span {
+    font-size: 22px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .snoopy-hero {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
+    }
+
+    .hero-texto {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-texto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-botones,
+    .hero-datos {
+        justify-content: center;
+    }
+
+    .snoopy-escenario {
+        min-height: 410px;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .inicio-snoopy {
+        padding: 12px;
+    }
+
+    .snoopy-hero {
+        padding: 30px 18px;
+        border-radius: 22px;
+    }
+
+    .hero-texto h1 {
+        font-size: 36px;
+    }
+
+    .hero-texto p {
+        font-size: 14px;
+    }
+
+    .hero-botones {
+        flex-direction: column;
+    }
+
+    .hero-botones a {
+        width: 100%;
+    }
+
+    .hero-datos {
+        gap: 18px;
+    }
+
+    .snoopy-escenario {
+        min-height: 330px;
+    }
+
+    .snoopy-marco {
+        width: 290px;
+        height: 290px;
+    }
+
+    .circulo-luz {
+        width: 280px;
+        height: 280px;
+    }
+
+    .circulo-trasero {
+        width: 240px;
+        height: 240px;
+    }
+
+    .burbuja-mensaje {
+        right: -5px;
+        top: 5%;
+        padding: 10px 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inicio-snoopy *,
+    .inicio-snoopy *::before,
+    .inicio-snoopy *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

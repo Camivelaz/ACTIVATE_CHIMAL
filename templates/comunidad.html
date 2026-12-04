@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Comunidad | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ACTÍVATE EN COMUNIDAD</span>
+        <h1>Noticias y eventos</h1>
+        <p>Entérate de las actividades y novedades del Deportivo Tepalcates.</p>
+    </div>
+
+    <h2 class="subtitulo">Próximos eventos</h2>
+
+    {% if eventos %}
+        <div class="rejilla tarjetas-funciones">
+            {% for evento in eventos %}
+            <article class="tarjeta">
+                <span>📅</span>
+                <h3>{{ evento.titulo }}</h3>
+                <p>{{ evento.descripcion }}</p>
+                <small>{{ evento.fecha }} · {{ evento.hora or 'Horario por confirmar' }}</small>
+                <span class="etiqueta">{{ evento.tipo }}</span>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">Todavía no hay eventos publicados.</div>
+    {% endif %}
+
+    <h2 class="subtitulo">Últimas noticias</h2>
+
+    {% if noticias %}
+        <div class="lista-registros">
+            {% for noticia in noticias %}
+            <article class="registro noticia">
+                <div>
+                    <strong>{{ noticia.titulo }}</strong>
+                    <p>{{ noticia.contenido }}</p>
+                    <small>{{ noticia.fecha }}</small>
+                </div>
+                <span>📢</span>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">Aún no hay noticias publicadas.</div>
+    {% endif %}
+</section>
+{% endblock %}

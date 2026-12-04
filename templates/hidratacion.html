@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Hidratación | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">CUIDA TU BIENESTAR</span>
+        <h1>Mi hidratación 💧</h1>
+        <p>Registra el agua que vas tomando durante el día.</p>
+    </div>
+
+    <div class="panel-hidratacion">
+        <div class="agua-total">
+            <span>💧</span>
+            <strong>{{ total }} ml</strong>
+            <small>Agua registrada hoy</small>
+        </div>
+
+        <form method="POST" class="formulario">
+            <label>¿Cuánta agua tomaste?</label>
+            <select name="ml" required>
+                <option value="">Selecciona una cantidad</option>
+                <option value="100">100 ml</option>
+                <option value="200">200 ml</option>
+                <option value="250">250 ml</option>
+                <option value="300">300 ml</option>
+                <option value="500">500 ml</option>
+                <option value="750">750 ml</option>
+                <option value="1000">1000 ml</option>
+            </select>
+            <button class="boton boton-principal" type="submit">Guardar registro</button>
+        </form>
+    </div>
+
+    <h2 class="subtitulo">Registros de hoy</h2>
+    {% if registros %}
+        <div class="lista-registros">
+            {% for registro in registros %}
+                <article class="registro">
+                    <span>💧 {{ registro.ml }} ml</span>
+                    <small>{{ registro.fecha }}</small>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">Todavía no has agregado registros de agua hoy.</div>
+    {% endif %}
+</section>
+{% endblock %}

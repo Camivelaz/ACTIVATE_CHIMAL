@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Panel principal | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="bienvenida">
+    <div>
+        <span class="etiqueta">TU ESPACIO DE ACTIVIDAD</span>
+        <h1>¡Hola, {{ user.nombre }}! 👋</h1>
+        <p>Este es tu resumen de actividad. ¡Continúa a tu propio ritmo!</p>
+    </div>
+
+    <a href="{{ url_for('profile.index') }}" class="perfil-mini">
+        {% if user.foto %}
+            <img src="{{ url_for('static', filename='uploads/perfiles/' ~ user.foto) }}" alt="Foto de perfil">
+        {% else %}
+            <span>👤</span>
+        {% endif %}
+    </a>
+</section>
+
+<section class="rejilla indicadores">
+    <article class="indicador"><span>🏅</span><small>Actividades registradas</small><strong>{{ total }}</strong></article>
+    <article class="indicador"><span>⏱️</span><small>Minutos de actividad</small><strong>{{ minutos }}</strong></article>
+    <article class="indicador"><span>💧</span><small>Agua registrada hoy</small><strong>{{ agua }} ml</strong></article>
+    <article class="indicador"><span>👟</span><small>Pasos registrados hoy</small><strong>{{ pasos }}</strong></article>
+</section>
+
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ACCESO RÁPIDO</span>
+        <h2>Explora tu aplicación</h2>
+    </div>
+
+    <div class="rejilla tarjetas-funciones">
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('sports.index') }}"><span>⚽</span><h3>Deportes</h3><p>Explora las disciplinas.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('sports.rutinas') }}"><span>🏋️</span><h3>Rutinas</h3><p>Conoce ideas de actividad.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('hydration.index') }}"><span>💧</span><h3>Hidratación</h3><p>Registra tu agua.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('reminders.index') }}"><span>🔔</span><h3>Recordatorios</h3><p>Organiza tus actividades.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('main.retos') }}"><span>🔥</span><h3>Retos y pasos</h3><p>Consulta tus registros.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('main.estadisticas') }}"><span>📊</span><h3>Estadísticas</h3><p>Revisa tus avances.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('food_scan.index') }}"><span>📷</span><h3>Escáner de alimentos</h3><p>Consulta productos por código de barras.</p></a>
+        <a class="tarjeta tarjeta-enlace" href="{{ url_for('courts.reservaciones') }}"><span>🏟️</span><h3>Reservaciones</h3><p>Envía una solicitud de espacio.</p></a>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">TU MOVIMIENTO</span>
+        <h2>Actividad reciente</h2>
+    </div>
+
+    {% if recientes %}
+        <div class="lista-registros">
+            {% for actividad in recientes %}
+                <article class="registro">
+                    <div><strong>{{ actividad.deporte }}</strong><small>{{ actividad.fecha }}</small></div>
+                    <span>{{ actividad.minutos }} minutos</span>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">Todavía no tienes actividades registradas. ¡Puedes agregar la primera!</div>
+    {% endif %}
+</section>
+{% endblock %}

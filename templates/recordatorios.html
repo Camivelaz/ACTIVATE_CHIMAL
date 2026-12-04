@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block titulo %}Recordatorios | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ORGANIZA TU TIEMPO</span>
+        <h1>Mis recordatorios 🔔</h1>
+        <p>Agrega actividades que quieras tener presentes.</p>
+    </div>
+
+    <div class="dos-columnas">
+        <div class="tarjeta">
+            <h2>Nuevo recordatorio</h2>
+            <form method="POST" class="formulario">
+                <label>Título</label>
+                <input type="text" name="titulo" placeholder="Ej. Practicar voleibol" required>
+
+                <label>Descripción</label>
+                <textarea name="descripcion" placeholder="Detalles de la actividad"></textarea>
+
+                <label>Fecha</label>
+                <input type="date" name="fecha" required>
+
+                <label>Hora</label>
+                <input type="time" name="hora">
+
+                <button type="submit" class="boton boton-principal">Guardar recordatorio</button>
+            </form>
+        </div>
+
+        <div>
+            <h2 class="subtitulo">Mis actividades programadas</h2>
+
+            {% if recordatorios %}
+                <div class="lista-registros">
+                    {% for item in recordatorios %}
+                    <article class="registro recordatorio-item">
+                        <div>
+                            <strong>{{ item.titulo }}</strong>
+                            <small>{{ item.fecha }} · {{ item.hora or 'Sin hora' }}</small>
+                            <p>{{ item.descripcion }}</p>
+                            {% if item.completado %}
+                                <span class="estado-completado">Completado</span>
+                            {% else %}
+                                <span class="estado-pendiente">Pendiente</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="acciones-registro">
+                            {% if not item.completado %}
+                            <form method="POST" action="{{ url_for('reminders.complete', id=item.id) }}">
+                                <button class="boton-pequeno" type="submit">✓</button>
+                            </form>
+                            {% endif %}
+                            <form method="POST" action="{{ url_for('reminders.delete', id=item.id) }}">
+                                <button class="boton-pequeno boton-peligro" type="submit">×</button>
+                            </form>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="vacio">Aún no tienes recordatorios.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

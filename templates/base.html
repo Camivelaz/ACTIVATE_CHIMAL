@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Actívate + Chimal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/componentes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo-activate-chimal.jpeg') }}">
+
+    {% block estilos %}{% endblock %}
+</head>
+<body>
+
+<header class="encabezado">
+    <a href="{{ url_for('main.inicio') }}" class="marca">
+        <img src="{{ url_for('static', filename='img/logo-activate-chimal.jpeg') }}" alt="Logo Actívate + Chimal">
+        <span>ACTÍVATE <b>+ CHIMAL</b></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="navegacion" id="navegacion">
+        {% if session.get('usuario_id') %}
+            <a href="{{ url_for('main.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('sports.index') }}">Deportes</a>
+            <a href="{{ url_for('activities.index') }}">Actividades</a>
+            <a href="{{ url_for('courts.reservaciones') }}">Reservaciones</a>
+            <a href="{{ url_for('profile.index') }}">Mi perfil</a>
+            <a href="{{ url_for('auth.logout') }}" class="nav-salir">Salir</a>
+        {% else %}
+            <a href="{{ url_for('main.inicio') }}">Inicio</a>
+            <a href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+            <a href="{{ url_for('auth.registro') }}" class="nav-registro">Registrarme</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+        <div class="mensajes">
+            {% for categoria, mensaje in mensajes %}
+                <div class="mensaje {{ categoria }}">{{ mensaje }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<main class="contenido-principal">
+    {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+    <p>© 2026 Actívate + Chimal · Deportivo Tepalcates</p>
+    <p>Muévete, participa y disfruta.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/funciones.js') }}"></script>
+<script src="{{ url_for('static', filename='js/navegacion.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

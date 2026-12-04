@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Estadísticas | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">TUS DATOS</span>
+        <h1>Mis estadísticas 📊</h1>
+        <p>Un resumen de las actividades que has registrado.</p>
+    </div>
+
+    <div class="rejilla indicadores">
+        <article class="indicador">
+            <span>🏅</span>
+            <small>Actividades registradas</small>
+            <strong>{{ total }}</strong>
+        </article>
+
+        <article class="indicador">
+            <span>⏱️</span>
+            <small>Minutos acumulados</small>
+            <strong>{{ minutos }}</strong>
+        </article>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Tu progreso</h2>
+        <p>Estos datos se actualizan cuando agregas nuevas actividades en tu historial.</p>
+        <a href="{{ url_for('activities.index') }}" class="boton boton-principal">Registrar actividad</a>
+        <a href="{{ url_for('main.historial') }}" class="boton boton-secundario">Ver historial</a>
+    </div>
+</section>
+{% endblock %}

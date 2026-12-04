@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Actividades | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">REGISTRA TU MOVIMIENTO</span>
+        <h1>Mis actividades</h1>
+        <p>Guarda las actividades que realizas y consulta tus registros.</p>
+    </div>
+
+    <div class="dos-columnas">
+        <div class="tarjeta">
+            <h2>Nueva actividad</h2>
+            <form method="POST" class="formulario">
+                <label>Deporte o actividad</label>
+                <select name="deporte" required>
+                    <option value="">Selecciona una actividad</option>
+                    <option>Fútbol</option>
+                    <option>Básquetbol</option>
+                    <option>Voleibol</option>
+                    <option>Atletismo</option>
+                    <option>Ciclismo</option>
+                    <option>Caminata</option>
+                    <option>Entrenamiento funcional</option>
+                    <option>Otra actividad</option>
+                </select>
+
+                <label>Duración en minutos</label>
+                <input type="number" name="minutos" min="1" max="600" required>
+
+                <label>Fecha</label>
+                <input type="date" name="fecha">
+
+                <label>Notas</label>
+                <textarea name="notas" placeholder="¿Cómo fue tu actividad?"></textarea>
+
+                <button type="submit" class="boton boton-principal">Guardar actividad</button>
+            </form>
+        </div>
+
+        <div>
+            <h2 class="subtitulo">Mis registros</h2>
+            {% if actividades %}
+                <div class="lista-registros">
+                    {% for actividad in actividades %}
+                    <article class="registro">
+                        <div>
+                            <strong>{{ actividad.deporte }}</strong>
+                            <small>{{ actividad.fecha }}</small>
+                            {% if actividad.notas %}
+                                <p>{{ actividad.notas }}</p>
+                            {% endif %}
+                        </div>
+                        <span>{{ actividad.minutos }} min</span>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="vacio">Aún no has registrado actividades.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

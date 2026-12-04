@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Historial | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">TU RECORRIDO</span>
+        <h1>Historial de actividades</h1>
+        <p>Consulta las actividades que has registrado anteriormente.</p>
+    </div>
+
+    {% if actividades %}
+        <div class="lista-registros">
+            {% for actividad in actividades %}
+            <article class="registro">
+                <div>
+                    <strong>{{ actividad.deporte }}</strong>
+                    <small>{{ actividad.fecha }}</small>
+                    {% if actividad.notas %}
+                        <p>{{ actividad.notas }}</p>
+                    {% endif %}
+                </div>
+                <span>{{ actividad.minutos }} minutos</span>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">
+            <span>📋</span>
+            <h2>Tu historial está vacío</h2>
+            <p>Cuando registres actividades aparecerán aquí.</p>
+            <a href="{{ url_for('activities.index') }}" class="boton boton-principal">Agregar actividad</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

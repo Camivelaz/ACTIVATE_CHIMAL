@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block titulo %}Escáner de alimentos | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">CONSULTA DE PRODUCTOS</span>
+        <h1>Escáner de alimentos 📷</h1>
+        <p>Consulta la información disponible de un producto utilizando su código de barras.</p>
+    </div>
+
+    <div class="scanner-panel">
+        <div class="scanner-icono">▥</div>
+
+        <h2>Buscar producto</h2>
+        <p>Permite utilizar la cámara de tu dispositivo si el navegador admite la lectura de códigos, o escribe el código manualmente.</p>
+
+        <form method="POST" class="formulario" id="formScanner">
+            <label>Código de barras</label>
+
+            <input
+                type="text"
+                name="codigo"
+                id="codigoBarras"
+                placeholder="Escribe el código del producto"
+                inputmode="numeric"
+                pattern="[0-9]+"
+                required
+            >
+
+            <button type="button" class="boton boton-secundario" id="abrirCamara">
+                Abrir cámara
+            </button>
+
+            <div id="lectorCodigo" class="lector-codigo" hidden></div>
+
+            <button type="submit" class="boton boton-principal">
+                Consultar producto
+            </button>
+        </form>
+    </div>
+
+    {% if producto %}
+    <div class="producto-resultado">
+        <div class="producto-imagen">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen }}" alt="Imagen del producto">
+            {% else %}
+                <span>📦</span>
+            {% endif %}
+        </div>
+
+        <div class="producto-informacion">
+            <span class="etiqueta">PRODUCTO ENCONTRADO</span>
+            <h2>{{ producto.nombre }}</h2>
+            <p>{{ producto.marca or 'Marca no disponible' }}</p>
+            <small>Código: {{ producto.codigo }}</small>
+
+            <h3>Información nutricional</h3>
+            <p class="texto-ayuda">Valores reportados por cada 100 g, cuando están disponibles.</p>
+
+            <div class="rejilla indicadores">
+                <article class="indicador">
+                    <span>🔥</span>
+                    <small>Energía</small>
+                    <strong>{{ producto.calorias or 'N/D' }}</strong>
+                    <small>kcal</small>
+                </article>
+
+                <article class="indicador">
+                    <span>🥚</span>
+                    <small>Proteínas</small>
+                    <strong>{{ producto.proteinas or 'N/D' }}</strong>
+                    <small>g</small>
+                </article>
+
+                <article class="indicador">
+                    <span>🌾</span>
+                    <small>Carbohidratos</small>
+                    <strong>{{ producto.carbohidratos or 'N/D' }}</strong>
+                    <small>g</small>
+                </article>
+
+                <article class="indicador">
+                    <span>🥑</span>
+                    <small>Grasas</small>
+                    <strong>{{ producto.grasas or 'N/D' }}</strong>
+                    <small>g</small>
+                </article>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="nota-informativa">
+        Los datos provienen de Open Food Facts y pueden estar incompletos o variar según el registro del producto. Esta información es orientativa y no sustituye el consejo de un profesional.
+    </div>
+
+    <h2 class="subtitulo">Productos consultados</h2>
+
+    {% if historial %}
+        <div class="lista-registros">
+            {% for item in historial %}
+            <article class="registro">
+                <div>
+                    <strong>{{ item.nombre }}</strong>
+                    <small>Código: {{ item.codigo }}</small>
+                    <small>{{ item.fecha }}</small>
+                </div>
+                <span>{{ item.calorias }} kcal</span>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vacio">Aquí aparecerán los productos que consultes.</div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/food-scan.js') }}"></script>
+{% endblock %}

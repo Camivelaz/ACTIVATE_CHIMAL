@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Contacto | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ESTAMOS PARA ESCUCHARTE</span>
+        <h1>Contacto</h1>
+        <p>Envíanos tus dudas, comentarios o sugerencias.</p>
+    </div>
+
+    <div class="formulario-contenedor">
+        <form method="POST" action="{{ url_for('main.enviar_contacto') }}" class="formulario">
+            <label>Asunto</label>
+            <input type="text" name="asunto" placeholder="¿Sobre qué quieres escribir?" required>
+
+            <label>Mensaje</label>
+            <textarea name="mensaje" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+
+            <button type="submit" class="boton boton-principal">Enviar mensaje</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

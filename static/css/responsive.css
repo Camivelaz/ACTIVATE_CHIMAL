@@ -1,0 +1,149 @@
+@media (max-width: 950px) {
+    .navegacion {
+        gap: 13px;
+    }
+
+    .navegacion a {
+        font-size: 11px;
+    }
+
+    .tarjetas-funciones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portada {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .encabezado {
+        min-height: 68px;
+    }
+
+    .marca {
+        font-size: 13px;
+    }
+
+    .marca img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navegacion {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        background: #071a30;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .navegacion.abierto {
+        display: flex;
+    }
+
+    .navegacion a {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+
+    .contenido-principal {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .portada {
+        grid-template-columns: 1fr;
+        padding: 35px 0;
+    }
+
+    .portada-visual {
+        min-height: 330px;
+    }
+
+    .tarjeta-portada {
+        transform: none;
+    }
+
+    .tarjetas-funciones {
+        grid-template-columns: 1fr;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .indicador {
+        padding: 15px;
+    }
+
+    .indicador strong {
+        font-size: 19px;
+    }
+
+    .dos-columnas,
+    .panel-hidratacion,
+    .perfil-contenedor,
+    .producto-resultado {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-contenedor {
+        justify-items: center;
+        padding: 22px;
+    }
+
+    .perfil-formulario {
+        width: 100%;
+    }
+
+    .producto-imagen {
+        min-height: 160px;
+    }
+
+    .producto-informacion .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formulario-contenedor {
+        padding: 24px;
+    }
+
+    .registro {
+        align-items: flex-start;
+    }
+
+    .paso-tutorial {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones .boton {
+        width: 100%;
+    }
+}

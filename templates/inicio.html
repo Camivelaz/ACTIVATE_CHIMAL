@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+
+<main class="inicio-snoopy">
+
+    <section class="snoopy-hero">
+
+        <div class="hero-fondo">
+            <span class="burbuja burbuja-1"></span>
+            <span class="burbuja burbuja-2"></span>
+            <span class="burbuja burbuja-3"></span>
+            <span class="estrella estrella-1">✦</span>
+            <span class="estrella estrella-2">✧</span>
+            <span class="estrella estrella-3">✦</span>
+        </div>
+
+        <div class="hero-texto">
+            <span class="hero-etiqueta">DEPORTE · SALUD · COMUNIDAD</span>
+
+            <h1>
+                ¡Muévete con
+                <span>Actívate + Chimal!</span>
+            </h1>
+
+            <p>
+                Tu espacio para activarte, descubrir deportes,
+                participar en retos y disfrutar de una vida más activa.
+            </p>
+
+            <div class="hero-botones">
+                <a href="{{ url_for('main.dashboard') }}" class="btn-activar">
+                    Comenzar ahora <span>→</span>
+                </a>
+
+                <a href="{{ url_for('sports.index') }}" class="btn-deportes">
+                    Explorar deportes
+                </a>
+            </div>
+
+            <div class="hero-datos">
+                <div>
+                    <strong>ACTÍVATE</strong>
+                    <small>Hazlo por ti</small>
+                </div>
+                <div>
+                    <strong>PARTICIPA</strong>
+                    <small>Únete a la comunidad</small>
+                </div>
+                <div>
+                    <strong>SUPÉRATE</strong>
+                    <small>Logra tus metas</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="snoopy-escenario">
+            <div class="circulo-luz"></div>
+            <div class="circulo-trasero"></div>
+
+            <div class="snoopy-marco">
+                <canvas id="snoopy-canvas" aria-label="Snoopy animado"></canvas>
+            </div>
+
+            <div class="snoopy-sombra"></div>
+
+            <div class="burbuja-mensaje">
+                <span>¡Tú puedes!</span>
+                <small>Un paso a la vez</small>
+            </div>
+
+            <div class="decoracion-deporte decoracion-1">⚽</div>
+            <div class="decoracion-deporte decoracion-2">🏀</div>
+            <div class="decoracion-deporte decoracion-3">✦</div>
+        </div>
+
+    </section>
+
+    <section class="inicio-frase">
+        <span>💙</span>
+        <p>Pequeños pasos, grandes logros. ¡Actívate hoy!</p>
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/snoopy-canvas.js') }}"></script>
+{% endblock %}

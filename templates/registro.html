@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta | Actívate + Chimal{% endblock %}
+
+{% block contenido %}
+<section class="seccion acceso">
+    <div class="formulario-contenedor">
+        <span class="etiqueta">ÚNETE A LA COMUNIDAD</span>
+        <h1>Crea tu cuenta</h1>
+        <p>Regístrate para comenzar a utilizar Actívate + Chimal.</p>
+
+        <form method="POST" class="formulario">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre" placeholder="Escribe tu nombre" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+
+            <button type="submit" class="boton boton-principal ancho">Crear mi cuenta</button>
+        </form>
+
+        <p class="texto-centro">¿Ya tienes cuenta?
+            <a href="{{ url_for('auth.login') }}">Inicia sesión</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
